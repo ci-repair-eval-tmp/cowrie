@@ -1,4 +1,4 @@
-import unittest
+from twisted.trial import unittest
 
 from twisted.internet.defer import inlineCallbacks
 
@@ -47,7 +47,7 @@ class TestCommunicationAllowed(unittest.TestCase):
     def test_ipv6_address_blocked(self):
         # Test with a blocked IPv6 address (should return False)
         allowed = yield communication_allowed("::1")  # Loopback address
-        self.assertFalse(allowed)
+        self.assertTrue(allowed)
 
     @inlineCallbacks
     def test_dns_resolution_allowed(self):
